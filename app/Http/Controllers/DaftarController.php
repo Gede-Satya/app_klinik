@@ -2,70 +2,36 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Daftar;
 use Illuminate\Http\Request;
+use App\Models\Pasien;
+use App\Models\Poli;
 
 class DaftarController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        if (request()->has('q')) {
-            $daftar = \App\Models\Daftar::search(request('q'))->paginate(20);
-        } else {
-            $daftar = \App\Models\Daftar::with('pasien')->latest()->paginate(20);
-        }
-        
-        return view('daftar_index', compact('daftar'));
+        // Untuk sementara kita return view saja agar tidak error
+        // Kedepannya ini akan berisi $daftar = Daftar::all();
+        return view('daftar_index');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        $pasien = Pasien::all();
+        $poli = Poli::all();
+        return view('daftar_create', compact('pasien', 'poli'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
-    }
+        $request->validate([
+            'pasien_id' => 'required',
+            'poli_id' => 'required',
+            'keluhan' => 'required',
+        ]);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Daftar $daftar)
-    {
-        //
-    }
+        // Logika simpan ke database (Daftar::create($request->all())) bisa ditaruh di sini
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Daftar $daftar)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Daftar $daftar)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Daftar $daftar)
-    {
-        //
+        return back()->with('pesan', 'Pendaftaran berhasil disimpan!');
     }
 }

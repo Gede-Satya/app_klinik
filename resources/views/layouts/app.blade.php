@@ -50,7 +50,7 @@
                                 </ul>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="/daftar">Pendaftaran Pasien</a>
+                                <a class="nav-link" href="/daftar/create">Pendaftaran Pasien</a>
                             </li>
                         @endauth
                     </ul>
