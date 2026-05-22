@@ -10,17 +10,16 @@ class PasienController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        if (request()->has('q')) {
-            $pasien = \App\Models\Pasien::search(request('q'))->paginate(10);
-        } else {
-            $pasien = \App\Models\Pasien::latest()->paginate(10);
-        }
-
-        $data['pasien'] = $pasien;
-        return view('pasien_index', $data);
+   public function index(Request $request)
+{
+    if ($request->has('q')) {
+        $pasien = \App\Models\Pasien::search($request->query('q'))->paginate(10);
+    } else {
+        $pasien = \App\Models\Pasien::latest()->paginate(10);
     }
+
+    return view('pasien_index', compact('pasien'));
+}
 
     /**
      * Show the form for creating a new resource.
@@ -71,8 +70,9 @@ class PasienController extends Controller
      */
     public function edit(string $id)
     {
-        $data['pasien'] = \App\Models\Pasien::findOrFail($id);
-        return view('pasien_edit', $data);
+        $pasien = \App\Models\Pasien::findOrFail($id);
+
+return view('pasien_edit', compact('pasien'));
     }
 
     /**
